@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 #include "game.h"
 #include "render.h"
 #include "key_events.h"
@@ -37,23 +39,40 @@ KeyEvent read_event(long mus_read_timeout) {
 	return EVENT_NOOP;
 }
 
+void handle_terminal_size(int expected_rows, int expected_cols) {
+    int terminal_rows, terminal_cols;
+	if (terminal_get_size(&terminal_rows, &terminal_cols) == -1) {
+        printf(
+            "Couldn't read your terminal size. The expected terminal size is at least (%d,%d). Press ENTER to continue anyway.", 
+            expected_rows, expected_cols
+        );
+    }
+	#ifdef _DEV
+    log_info("got terminal size: %dx%d\n", terminal_rows, terminal_cols);
+    #endif
+    if (terminal_rows < expected_rows || terminal_cols < expected_cols) {
+        printf(
+            "Your terminal is too small. A size of at least (%d,%d) is needed. You have (%d,%d). Press ENTER to continue anyway.",
+            expected_rows, expected_cols, terminal_rows, terminal_cols
+        );
+        getchar();
+    }
+}
+
 int main() {
     #ifdef _DEV
     log_info("dev mode active!\n");
     #endif
 
     window window;
+    window.rows = 25;
+    window.cols = 100;
     window_mmap(&window, WINDOW_DRAWBUF_CAPACITY*sizeof(*window.drawBuf.b));
     #ifdef _DEV
     log_info("mapped window drawbuf with capacity: %d\n", WINDOW_DRAWBUF_CAPACITY);
     #endif
 
-	if (terminal_get_size(&window.rows, &window.cols) == -1) {
-        die("terminal_get_size");
-    }
-	#ifdef _DEV
-    log_info("got terminal size: %dx%d\n", window.rows, window.cols);
-    #endif
+    handle_terminal_size(window.rows, window.cols);
     
     grid render_grid;
     grid_mmap(&render_grid, window.rows, window.cols);
