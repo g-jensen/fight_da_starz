@@ -47,16 +47,18 @@ void handle_terminal_size(int expected_rows, int expected_cols) {
             "Couldn't read your terminal size. The expected terminal size is at least (%d,%d). Press ENTER to continue anyway.", 
             expected_rows, expected_cols
         );
-    }
-	#ifdef _DEV
-    log_info("got terminal size: %dx%d\n", terminal_rows, terminal_cols);
-    #endif
-    if (terminal_rows < expected_rows || terminal_cols < expected_cols) {
-        printf(
-            "Your terminal is too small. A size of at least (%d,%d) is needed. You have (%d,%d). Press ENTER to continue anyway.",
-            expected_rows, expected_cols, terminal_rows, terminal_cols
-        );
         getchar();
+    } else {
+        #ifdef _DEV
+        log_info("got terminal size: %dx%d\n", terminal_rows, terminal_cols);
+        #endif
+        if (terminal_rows < expected_rows || terminal_cols < expected_cols) {
+            printf(
+                "Your terminal is too small. A size of at least (%d,%d) is needed. You have (%d,%d). Press ENTER to continue anyway.",
+                expected_rows, expected_cols, terminal_rows, terminal_cols
+            );
+            getchar();
+        }
     }
 }
 
