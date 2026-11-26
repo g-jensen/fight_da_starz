@@ -27,9 +27,12 @@ else
 endif
 
 OBJ=$(patsubst %.c,%.o,$(SRC))
+
 ALL_DEV_OBJ=$(patsubst %,$(DEV_BUILD_PATH)/%,$(OBJ))
 DEV_OBJ=$(filter-out %specc.o %_spec.o, $(ALL_DEV_OBJ))
-PROD_OBJ=$(patsubst %,$(PROD_BUILD_PATH)/%,$(OBJ))
+
+ALL_PROD_OBJ=$(patsubst %,$(PROD_BUILD_PATH)/%,$(OBJ))
+PROD_OBJ=$(filter-out %specc.o %_spec.o, $(ALL_PROD_OBJ))
 
 .PHONY: dev
 dev: $(DIST_DEV)/game $(DIST_DEV)/game_specc $(DIST_DEV)/object_editor
