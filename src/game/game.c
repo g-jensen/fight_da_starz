@@ -1,5 +1,6 @@
 #include "game.h"
 #include "fps.h"
+#include "../shared/core.h"
 #include "../shared/collision.h"
 
 float MAX_SPEED = 15.0f;
