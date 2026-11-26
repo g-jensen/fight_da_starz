@@ -1,5 +1,3 @@
-#include <stdlib.h>
-
 #include "resources.h"
 #include "../shared/core.h"
 #include "../shared/gameobject_file.h"

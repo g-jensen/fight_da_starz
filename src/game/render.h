@@ -1,7 +1,6 @@
 #pragma once
 
 #include "game.h"
-#include "../shared/point.h"
 #include "../shared/color.h"
 #include "../shared/grid.h"
 

@@ -1,8 +1,5 @@
 #pragma once
 
-#include "../shared/point.h"
-#include "../shared/core.h"
-#include "../shared/sprite.h"
 #include "gameobject.h"
 #include "resources.h"
 #include "key_events.h"

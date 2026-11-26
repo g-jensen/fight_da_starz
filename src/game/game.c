@@ -1,20 +1,15 @@
-#include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
-
 #include "game.h"
-#include "../shared/sys.h"
 #include "fps.h"
 #include "../shared/collision.h"
 
-#define MAX_SPEED 15
+float MAX_SPEED = 15.0f;
 
-enum Direction {
+typedef enum Direction {
     DIRECTION_X,
     DIRECTION_Y
-};
+} Direction;
 
-float new_velocity_component(game_object *game_object, float velocity_component, enum Direction direction, collidables_buf *collidables) {
+float new_velocity_component(game_object *game_object, float velocity_component, Direction direction, collidables_buf *collidables) {
     if (velocity_component == 0) return 0;
 
     int max_offset = (int)velocity_component + sgn_f(velocity_component);
