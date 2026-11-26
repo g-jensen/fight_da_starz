@@ -39,6 +39,7 @@ KeyEvent read_event(long mus_read_timeout) {
 	return EVENT_NOOP;
 }
 
+// TODO: add option to hide these messages
 void handle_terminal_size(int expected_rows, int expected_cols) {
     int terminal_rows, terminal_cols;
 	if (terminal_get_size(&terminal_rows, &terminal_cols) == -1) {
