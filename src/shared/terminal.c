@@ -28,10 +28,14 @@ void terminal_clear_screen() {
 }
 
 void terminal_init() {
+    #ifdef _DEV
 	log_info("initializing terminal...");
+    #endif
     enable_raw_mode();
     terminal_hide_cursor();
-	log_raw("done\n");
+    #ifdef _DEV
+    log_raw("done\n");
+    #endif
 }
 
 void terminal_shutdown() {
