@@ -55,7 +55,7 @@ const char* __type_to_fmt(const char* type) {
     return "> Expected: %p Actual: %p";
 }
 
-void static print_summary(spec_t *spec) {
+static void print_summary(spec_t *spec) {
   size_t total = spec->num_passed + spec->num_failed;
   printf("\nSpec Summary:\n");
   __printf_color_and_nest(0, SPECC_COLOR_GREEN,"- %lu Passed\n",spec->num_passed);
@@ -63,7 +63,7 @@ void static print_summary(spec_t *spec) {
   printf("- %lu Total\n",total);
 }
 
-void static call_flist(__fun_list* head, spec_t *spec) {
+static void call_flist(__fun_list* head, spec_t *spec) {
   __fun_list* cur = NULL; 
   for(cur = head; cur; cur = cur->next) {
     printf("%s ", cur->named_fn.name);
@@ -76,7 +76,7 @@ void static call_flist(__fun_list* head, spec_t *spec) {
   }
 }
 
-void static free_flist(__fun_list* head) {
+static void free_flist(__fun_list* head) {
   __fun_list* current = head;
   while (current) {
     __fun_list* temp = current;

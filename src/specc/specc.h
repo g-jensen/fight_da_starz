@@ -33,10 +33,6 @@ void __fun_list_add(__function f, const char* name);
 void __printf_color_and_nest(size_t nest_level, const char* color,const char * format, ...);
 const char* __type_to_fmt(const char* type);
 
-void static print_summary(spec_t *spec);
-void static call_flist(__fun_list* head, spec_t *spec);
-void static free_flist(__fun_list* head);
-
 #define SPECC_COLOR_GREEN "\033[0;32m"
 #define SPECC_COLOR_RED "\033[1;31m"
 #define SPECC_COLOR_CLEAR "\033[0m"
