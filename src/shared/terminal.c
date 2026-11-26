@@ -53,26 +53,34 @@ optional_char terminal_read_char(long mus_timeout) {
     return (optional_char){.some = 1, .value = c};
 }
 
-int terminal_get_cursor_pos(int *rows, int *cols) {
-    char buf[32];
-    unsigned int i = 0;
-    if (write(STDOUT_FILENO, GET_CURSOR_POS, 4) != 4) return -1;
-    while (i < sizeof(buf) - 1) {
-        if (read(STDIN_FILENO, &buf[i], 1) != 1) break;
-        if (buf[i] == 'R') break;
-        i++;
-    }
-    buf[i] = '\0';
-
-    if (buf[0] != ESCAPE_0 || buf[1] != ESCAPE_1) return -1;
-    if (sscanf(&buf[2], "%d;%d", rows, cols) != 2) return -1;
-    return 0;
+// TODO: add option to hide these alerts
+void alert_terminal_size_fetch_error(int min_rows, int min_cols) {
+    printf(
+        "Couldn't read your terminal size. The expected terminal size is at least (%d,%d). Press ENTER to continue anyway.", 
+        min_cols, min_rows
+    );
+    getchar();
 }
 
-int terminal_get_size(int *rows, int *cols) {
-    if (get_terminal_size(rows,cols) == -1 || *cols == 0) {
-        if (write(STDOUT_FILENO, "\x1b[999C\x1b[999B", 12) != 12) return -1; // set cursor position to 999,999. And actually, I think this is broken.
-        return terminal_get_cursor_pos(rows, cols);
+void alert_terminal_too_small(int min_rows, int min_cols, int actual_rows, int actual_cols) {
+    printf(
+        "Your terminal is too small. A size of at least (%d,%d) is needed. You have (%d,%d). Press ENTER to continue anyway.",
+        min_cols, min_rows, actual_cols, actual_rows
+    );
+    getchar();
+}
+
+int terminal_get_size(int *rows, int *cols, int min_rows, int min_cols) {
+    if (get_terminal_size(rows, cols) == -1) {
+        alert_terminal_size_fetch_error(min_rows, min_cols);
+        return -1;
+    }
+    #ifdef _DEV
+    log_info("got terminal size: %dx%d\n", *rows, *cols);
+    #endif
+    if (*rows < min_rows || *cols < min_cols) {
+        alert_terminal_too_small(min_rows, min_cols, *rows, *cols);
+        return -1;
     }
     return 0;
 }

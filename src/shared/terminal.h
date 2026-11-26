@@ -17,11 +17,10 @@
 #define HIDE_CURSOR "\x1b[?25l"
 #define SHOW_CURSOR "\x1b[?25h"
 
-int terminal_get_size(int *rows, int *cols);
+int terminal_get_size(int *rows, int *cols, int min_rows, int min_cols);
 void terminal_init();
 void terminal_shutdown();
 optional_char terminal_read_char(long mus_timeout);
-int terminal_get_cursor_pos(int *rows, int *cols); // broken?
 
 void terminal_hide_cursor();
 void terminal_show_cursor();

@@ -1,5 +1,3 @@
-#include <stdio.h>
-
 #include "game.h"
 #include "render.h"
 #include "key_events.h"
@@ -17,9 +15,9 @@
 #include "../shared/log.h"
 #endif
 
-void render_state_to_window(game_state *state, window *window, grid *render_grid) {
-    render_state_into_grid(state,render_grid);
-    window_draw(window,render_grid);
+void render_state_to_window(game_state *state, window *window, grid *render_grid, ipoint *grid_offset) {
+    render_state_into_grid(state, render_grid);
+    window_draw(window, render_grid, grid_offset);
 }
 
 void pace_tick(long start_time, long end_time) {
@@ -39,29 +37,6 @@ KeyEvent read_event(long mus_read_timeout) {
 	return EVENT_NOOP;
 }
 
-// TODO: add option to hide these messages
-void handle_terminal_size(int expected_rows, int expected_cols) {
-    int terminal_rows, terminal_cols;
-	if (terminal_get_size(&terminal_rows, &terminal_cols) == -1) {
-        printf(
-            "Couldn't read your terminal size. The expected terminal size is at least (%d,%d). Press ENTER to continue anyway.", 
-            expected_rows, expected_cols
-        );
-        getchar();
-    } else {
-        #ifdef _DEV
-        log_info("got terminal size: %dx%d\n", terminal_rows, terminal_cols);
-        #endif
-        if (terminal_rows < expected_rows || terminal_cols < expected_cols) {
-            printf(
-                "Your terminal is too small. A size of at least (%d,%d) is needed. You have (%d,%d). Press ENTER to continue anyway.",
-                expected_rows, expected_cols, terminal_rows, terminal_cols
-            );
-            getchar();
-        }
-    }
-}
-
 int main() {
     #ifdef _DEV
     log_info("dev mode active!\n");
@@ -75,11 +50,16 @@ int main() {
     log_info("mapped window drawbuf with capacity: %d\n", WINDOW_DRAWBUF_CAPACITY);
     #endif
 
-    handle_terminal_size(window.rows, window.cols);
-    
+    int terminal_rows, terminal_cols;
+    ipoint grid_offset = {.y=1};
+    if (terminal_get_size(&terminal_rows, &terminal_cols, window.rows, window.cols) == 0) {
+        grid_offset.x = (terminal_cols - window.cols)/2;
+        grid_offset.y = (terminal_rows - window.rows)/2;
+    }
+
     grid render_grid;
     grid_mmap(&render_grid, window.rows, window.cols);
-    
+
     resources resources;
     resources_ref resources_ref = resources_load(&resources);
 	#ifdef _DEV
@@ -96,7 +76,7 @@ int main() {
     while (!state.stop) {
         start_time = get_time_mus();
         game_update(&state, read_event(mus_read_timeout));
-        render_state_to_window(&state,&window,&render_grid);
+        render_state_to_window(&state, &window, &render_grid, &grid_offset);
         pace_tick(start_time,get_time_mus());
     }
 
