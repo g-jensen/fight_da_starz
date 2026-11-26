@@ -73,14 +73,16 @@ void render_state_into_grid(game_state *state, grid *grid) {
     place_sprite(player_rendered_position, grid, state->player->sprite);
 
     char fps[32];
-    render_format(grid,(ipoint){.y=0},fps,32,"FPS: %d",state->fps);
+    render_format(grid,(ipoint){.x=1,.y=0},fps,32,"FPS: %d",state->fps);
 
     char pos[32];
-    render_format(grid,(ipoint){.y=1},pos,32,"POS: (%f,%f)",state->player->position.x,state->player->position.y);
+    render_format(grid,(ipoint){.x=1,.y=1},pos,32,"POS: (%f,%f)",state->player->position.x,state->player->position.y);
 
     char vel[32];
-    render_format(grid,(ipoint){.y=2},vel,32,"VEL: (%f,%f)",state->player->velocity.x,state->player->velocity.y);
+    render_format(grid,(ipoint){.x=1,.y=2},vel,32,"VEL: (%f,%f)",state->player->velocity.x,state->player->velocity.y);
     
     char acc[32];
-    render_format(grid,(ipoint){.y=3},acc,32,"ACC: (%f,%f)",state->player->acceleration.x,state->player->acceleration.y);
+    render_format(grid,(ipoint){.x=1,.y=3},acc,32,"ACC: (%f,%f)",state->player->acceleration.x,state->player->acceleration.y);
+
+    grid_add_border(grid, &DEFAULT_COLOR);
 }

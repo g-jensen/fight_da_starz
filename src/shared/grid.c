@@ -36,3 +36,18 @@ void grid_fill(grid *grid, char c, color *color) {
         grid->colors[i] = color;
     }
 }
+
+void grid_add_border(grid *grid, color *color) {
+    int max_index = grid->rows*grid->cols;
+    int last_row = max_index-grid->cols;
+    for (int i = 0; i < max_index; i++) {
+        if ((i+1) % grid->cols == 0 || i % grid->cols == 0) {
+            grid->chars[i] = '|';
+            grid->colors[i] = color;
+        }
+        if (i >= last_row || i < grid->cols) {
+            grid->chars[i] = '-';
+            grid->colors[i] = color;
+        }
+    }
+}
