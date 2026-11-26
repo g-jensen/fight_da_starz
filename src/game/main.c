@@ -1,6 +1,6 @@
 #include "game.h"
 #include "render.h"
-#include "events.h"
+#include "key_events.h"
 #include "../shared/grid.h"
 #include "../shared/window.h"
 #include "../shared/sys.h"
@@ -28,7 +28,7 @@ void pace_tick(long start_time, long end_time) {
     }
 }
 
-Event read_event(long mus_read_timeout) {
+KeyEvent read_event(long mus_read_timeout) {
 	static optional_char c;
 	c = terminal_read_char(mus_read_timeout);
 	if (c.some) {
@@ -37,7 +37,7 @@ Event read_event(long mus_read_timeout) {
 	return EVENT_NOOP;
 }
 
-int main() {    
+int main() {
     #ifdef _DEV
     log_info("dev mode active!\n");
     #endif

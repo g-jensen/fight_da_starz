@@ -2,13 +2,13 @@
 
 #include <stdlib.h>
 
-typedef enum Event  {
+typedef enum KeyEvent  {
     EVENT_NOOP,
     EVENT_QUIT,
     EVENT_PLAYER_UP,
     EVENT_PLAYER_LEFT,
     EVENT_PLAYER_RIGHT,
-} Event;
+} KeyEvent;
 
 #define KEY_MIN ' '
 #define KEY_MAX '~'
@@ -19,6 +19,6 @@ typedef enum Event  {
 #define KEY_CTRL_C KEY_MAX-KEY_MIN+1
 #define KEY_NOOP EVENTS_COUNT-1
 
-extern Event EVENT_KEY_MAP[EVENTS_COUNT];
+extern KeyEvent EVENT_KEY_MAP[EVENTS_COUNT];
 
-Event char_to_event(char c);
+KeyEvent char_to_event(char c);

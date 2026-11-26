@@ -64,7 +64,7 @@ void push(game_object *game_object, float force) {
     game_object->acceleration.x += force;
 }
 
-void add_user_movement(game_object *game_object, Event event, int can_jump) {
+void add_user_movement(game_object *game_object, KeyEvent event, int can_jump) {
     switch (event) {
         case EVENT_PLAYER_UP:
             if (can_jump) {
@@ -82,7 +82,7 @@ void add_user_movement(game_object *game_object, Event event, int can_jump) {
     }
 }
 
-void handle_object_physics(game_object *game_object, collidables_buf *collidables, Event event) {
+void handle_object_physics(game_object *game_object, collidables_buf *collidables, KeyEvent event) {
     game_object->acceleration = (fpoint){.x=0,.y=0};
     add_gravity(game_object);
     add_friction(game_object);
@@ -90,7 +90,7 @@ void handle_object_physics(game_object *game_object, collidables_buf *collidable
     simulate_movement(game_object, collidables);
 }
 
-void handle_quit(game_state *state, Event event) {
+void handle_quit(game_state *state, KeyEvent event) {
     switch (event) {
         case EVENT_QUIT:
             state->stop = 1;
@@ -100,7 +100,7 @@ void handle_quit(game_state *state, Event event) {
     }
 }
 
-void game_update(game_state *state, Event event) {
+void game_update(game_state *state, KeyEvent event) {
     handle_quit(state, event);
     handle_object_physics(state->player,&state->collidables, event);
     state->fps = fps_iterate_counters(&state->tick_start_mus, &state->tick_end_mus);

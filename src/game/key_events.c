@@ -1,7 +1,7 @@
-#include "events.h"
+#include "key_events.h"
 #include "../shared/core.h"
 
-Event EVENT_KEY_MAP[EVENTS_COUNT] = {
+KeyEvent EVENT_KEY_MAP[EVENTS_COUNT] = {
     [KEY(' ')]		= EVENT_PLAYER_UP,
     [KEY('w')]		= EVENT_PLAYER_UP,
     [KEY('a')]		= EVENT_PLAYER_LEFT,
@@ -20,6 +20,6 @@ size_t char_to_event_index(char c) {
     return KEY_NOOP;
 }
 
-Event char_to_event(char c) {
+KeyEvent char_to_event(char c) {
 	return EVENT_KEY_MAP[char_to_event_index(c)];
 }

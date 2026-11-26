@@ -1,7 +1,7 @@
 #include "../specc/specc.h"
 #include "../shared/core.h"
 
-#include "events.h"
+#include "key_events.h"
 
 char DEFAULT_BOUND_KEYS[] = {' ', 'w', 'a', 'd', CTRL_KEY('c')};
 #define DEFAULT_BOUND_KEYS_LEN sizeof(DEFAULT_BOUND_KEYS)/sizeof(DEFAULT_BOUND_KEYS[0])
@@ -16,34 +16,28 @@ int is_default_bound_key(char c) {
 }
 
 spec(char_to_event__SPACE_is_PLAYER_UP)(spec_t *s) {
-	Event e = char_to_event(' ');
-	should_eq(s, EVENT_PLAYER_UP, e, int);
+	should_eq(s, EVENT_PLAYER_UP, char_to_event(' '), int);
 }
 
 spec(char_to_event__w_is_PLAYER_UP)(spec_t *s) {
-	Event e = char_to_event('w');
-	should_eq(s, EVENT_PLAYER_UP, e, int);
+	should_eq(s, EVENT_PLAYER_UP, char_to_event('w'), int);
 }
 
 spec(char_to_event__a_is_PLAYER_LEFT)(spec_t *s) {
-	Event e = char_to_event('a');
-	should_eq(s, EVENT_PLAYER_LEFT, e, int);
+	should_eq(s, EVENT_PLAYER_LEFT, char_to_event('a'), int);
 }
 
 spec(char_to_event__d_is_PLAYER_RIGHT)(spec_t *s) {
-	Event e = char_to_event('d');
-	should_eq(s, EVENT_PLAYER_RIGHT, e, int);
+	should_eq(s, EVENT_PLAYER_RIGHT, char_to_event('d'), int);
 }
 
 spec(char_to_event__CTRL_c_is_QUIT)(spec_t *s) {
-	Event e = char_to_event(CTRL_KEY('c'));
-	should_eq(s, EVENT_QUIT, e, int);
+	should_eq(s, EVENT_QUIT, char_to_event(CTRL_KEY('c')), int);
 }
 
 spec(char_to_event__everything_else_is_NOOP)(spec_t *s) {
 	for (char c = 0; (char)(c+1) > 0; c++) {
 		if (is_default_bound_key(c)) continue;
-		Event e = char_to_event(c);
-		should_eq(s, EVENT_NOOP, e, int);
+		should_eq(s, EVENT_NOOP, char_to_event(c), int);
 	}
 }
