@@ -3,7 +3,7 @@
 
 #include "events.h"
 
-char DEFAULT_BOUND_KEYS[] = {' ', 'w', 'a', 'd', '~', CTRL_KEY('c')};
+char DEFAULT_BOUND_KEYS[] = {' ', 'w', 'a', 'd', CTRL_KEY('c')};
 #define DEFAULT_BOUND_KEYS_LEN sizeof(DEFAULT_BOUND_KEYS)/sizeof(DEFAULT_BOUND_KEYS[0])
 
 int is_default_bound_key(char c) {
