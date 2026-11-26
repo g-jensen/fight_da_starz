@@ -8,7 +8,7 @@
 - [x] collision
 - [x] fix collision phasing bug
 - [x] gravity, jumping
-- [ ] keybind system
+- [x] keybind system
 - [ ] maps
 - [ ] text boxes/speech bubbles
 - [ ] NPCs
