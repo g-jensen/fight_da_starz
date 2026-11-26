@@ -28,7 +28,7 @@ void pace_tick(long start_time, long end_time) {
     }
 }
 
-KeyEvent read_event(long mus_read_timeout) {
+KeyEvent read_key_event(long mus_read_timeout) {
 	static optional_char c;
 	c = terminal_read_char(mus_read_timeout);
 	if (c.some) {
@@ -75,7 +75,7 @@ int main() {
     atexit(terminal_shutdown);
     while (!state.stop) {
         start_time = get_time_mus();
-        game_update(&state, read_event(mus_read_timeout));
+        game_update(&state, read_key_event(mus_read_timeout));
         render_state_to_window(&state, &window, &render_grid, &grid_offset);
         pace_tick(start_time,get_time_mus());
     }
