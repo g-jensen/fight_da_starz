@@ -15,4 +15,5 @@
 - [ ] cutscenes
 - [ ] ui components
 - [ ] menus (main menu, options, keybinds, etc)
+- [ ] sounds (effects, soundtrack, etc)
 - [ ] multiplayer
