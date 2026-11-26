@@ -16,28 +16,28 @@ int is_default_bound_key(char c) {
 }
 
 spec(char_to_event__SPACE_is_PLAYER_UP)(spec_t *s) {
-	should_eq(s, EVENT_PLAYER_UP, char_to_event(' '), int);
+	should_eq(s, EVENT_PLAYER_UP, key_event_from_char(' '), int);
 }
 
 spec(char_to_event__w_is_PLAYER_UP)(spec_t *s) {
-	should_eq(s, EVENT_PLAYER_UP, char_to_event('w'), int);
+	should_eq(s, EVENT_PLAYER_UP, key_event_from_char('w'), int);
 }
 
 spec(char_to_event__a_is_PLAYER_LEFT)(spec_t *s) {
-	should_eq(s, EVENT_PLAYER_LEFT, char_to_event('a'), int);
+	should_eq(s, EVENT_PLAYER_LEFT, key_event_from_char('a'), int);
 }
 
 spec(char_to_event__d_is_PLAYER_RIGHT)(spec_t *s) {
-	should_eq(s, EVENT_PLAYER_RIGHT, char_to_event('d'), int);
+	should_eq(s, EVENT_PLAYER_RIGHT, key_event_from_char('d'), int);
 }
 
 spec(char_to_event__CTRL_c_is_QUIT)(spec_t *s) {
-	should_eq(s, EVENT_QUIT, char_to_event(CTRL_KEY('c')), int);
+	should_eq(s, EVENT_QUIT, key_event_from_char(CTRL_KEY('c')), int);
 }
 
 spec(char_to_event__everything_else_is_NOOP)(spec_t *s) {
 	for (char c = 0; (char)(c+1) > 0; c++) {
 		if (is_default_bound_key(c)) continue;
-		should_eq(s, EVENT_NOOP, char_to_event(c), int);
+		should_eq(s, EVENT_NOOP, key_event_from_char(c), int);
 	}
 }

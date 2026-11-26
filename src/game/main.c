@@ -32,7 +32,7 @@ KeyEvent read_event(long mus_read_timeout) {
 	static optional_char c;
 	c = terminal_read_char(mus_read_timeout);
 	if (c.some) {
-		return char_to_event(c.value);
+		return key_event_from_char(c.value);
 	}
 	return EVENT_NOOP;
 }

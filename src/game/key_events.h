@@ -19,6 +19,6 @@ typedef enum KeyEvent  {
 #define KEY_CTRL_C KEY_MAX-KEY_MIN+1
 #define KEY_NOOP EVENTS_COUNT-1
 
-extern KeyEvent EVENT_KEY_MAP[EVENTS_COUNT];
+extern KeyEvent KEY_EVENT_MAP[EVENTS_COUNT];
 
-KeyEvent char_to_event(char c);
+KeyEvent key_event_from_char(char c);
